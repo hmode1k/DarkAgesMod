@@ -16,6 +16,7 @@ The **core mod** ships the framework and the main content. Everything else (extr
 | Loader | Fabric (Fabric Loader + Fabric API) |
 | Language | Java 21 |
 | Build | Gradle with Fabric Loom |
+| Mappings | Mojang official mappings (`loom.officialMojangMappings()`). Most online tutorials use Yarn names, so expect class and method names to differ. Do not mix the two. |
 | Environment | Client and server (dedicated server must work) |
 
 Do not change these without discussing it first. Pin versions in `gradle.properties` only. Never hardcode a version anywhere else.
@@ -199,3 +200,37 @@ The detailed step-by-step roadmap is in `PLAN.md`. Before starting work, find th
 - Follow section 5 on compatibility: tags, data and vanilla systems first, no `@Overwrite`, and respect the effort limit. If a compat fix is large, open a `compat` issue instead of building it.
 - Do not add dependencies, change the Minecraft version or change the loader without explicit approval from the project owner.
 - State clearly what you built, what you tested, and what you could not test.
+
+## 14. Verification flow: "NEEDS TESTING"
+
+The person or tool that writes a step often cannot run Minecraft (an AI assistant in a chat, a machine with no game installed, no network). So a step has two separate states: **built** and **tested by a real person in the game**. Never mix them up.
+
+### Marking a step in `PLAN.md`
+
+1. **Built, not yet tested in the game:** change `[ ]` to `[x]` and add this note right after the step, on the same line:
+   `— NEEDS TESTING: <what was verified>; <what a person must still check>`
+   Example: `- [x] 1.2 Write fabric.mod.json — NEEDS TESTING: JSON validated; check the mod appears in the in-game mod list`
+2. **Tested by a real person:** replace the whole `NEEDS TESTING` note with `— tested by <name>, <date>`.
+3. **Test failed:** change `[x]` back to `[~]`, replace the note with `— FAILED TEST: <what happened>`, and fix it before building on it.
+4. Under every milestone, keep a short **How to test** list with the exact commands and what to look for, so anyone can test without asking.
+
+### Rules
+
+- Only a real person who ran the game may remove a `NEEDS TESTING` note. An AI assistant never removes one, and never writes "tested" for something it could not run.
+- A milestone is **not done** while any step in it still says `NEEDS TESTING`. Do not tag a release while any step says `NEEDS TESTING`.
+- Do not start the next milestone while the previous one has untested steps, unless the project owner says to. Bugs pile up when untested work is built on top of untested work.
+- Things an AI can honestly verify without the game: JSON and file syntax, that code compiles (only if it could really run the build), that unit tests pass, that paths and names match. Write exactly which of these were checked. If the build could not be run, say so.
+- When a step is written by an AI that could not build the project, the pull request or commit message must say: "Not compiled" or "Compiled but not run in game".
+
+## 15. Starting a session (new chat, new machine, new helper)
+
+Everything needed to continue is in this repo. Do this every time, so nobody has to re-explain the project:
+
+1. Get the latest code: `git pull` (or clone `hmode1k/DarkAgesMod` if it is a new machine).
+2. Read `AGENTS.md` (this file), then `PLAN.md`. The **Current status** block at the top of `PLAN.md` says which phase and milestone is active and what the next step is.
+3. Look for steps marked `NEEDS TESTING` or `[~]` before starting anything new.
+4. Put your name on the step you take, work on a branch, and follow sections 7 to 10.
+5. At the end of the work, update `PLAN.md`: tick the step (with a `NEEDS TESTING` note if it applies), update **Current status** and **Last updated**, add anything new to the Backlog, and record any decision in the Decisions log.
+6. Commit and push. Do not leave finished work only on your own machine or only in a chat.
+
+If you are an AI assistant with a build environment, check first whether the build can run (Java 21 present, network able to reach `maven.fabricmc.net`). If it cannot, do not pretend it did. Build the files carefully, check what you can, mark the step `NEEDS TESTING`, and tell the user exactly what could not be checked and how to fix the environment if that is possible.

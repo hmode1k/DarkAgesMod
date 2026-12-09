@@ -13,11 +13,15 @@ The step-by-step plan for building the mod. Read `AGENTS.md` first: its rules ap
 
 Status marks: `[ ]` not started · `[~]` in progress · `[x]` done
 
+**`NEEDS TESTING`:** a step marked `[x]` with this note is built but has not been tested in the game by a real person. Only a person who actually ran the game may remove the note, and the milestone is not finished until every note is gone. The full flow is in `AGENTS.md` section 14, and the start-of-session routine is in section 15.
+
 Do not start a phase until the previous one is playable and tested. Steps inside a phase go in order unless a step says otherwise.
 
 ## Current status
 
-**Current phase:** Phase 1, milestone 1A (project setup)
+**Current phase:** Phase 1, milestone 1A (project setup): built, waiting for a person to test it
+**Next step:** test 1A using "How to test 1A" below, then decide the license (1.4a). Do not start 1B until 1A is tested
+**Open questions:** which license to use; whether the unverified Loom and loader versions in `gradle.properties` work
 **Last updated:** 2026-12-09
 
 ---
@@ -25,15 +29,24 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 ## Phase 1: Foundation, Stone Age and Bronze Age
 
 ### 1A. Project setup
-- [ ] 1.1 Create the Fabric project skeleton for Minecraft 1.21.10 (Gradle, Fabric Loom, Java 21), pinned versions in `gradle.properties`
-- [ ] 1.2 Write `fabric.mod.json` (mod id `darkages`, entrypoints for common and client, dependencies)
-- [ ] 1.3 Set up the package layout from `AGENTS.md` (`api`, `core`, `content`, `client`, `network`, `config`, `compat`, `util`)
-- [ ] 1.4 Add `.gitignore`, `LICENSE`, `README.md`, `ASSETS.md`, `COMPAT.md`, `CHANGELOG.md`
-- [ ] 1.5 Add a GitHub Actions workflow that runs `./gradlew build` on every pull request
-- [ ] 1.6 Set up the language files (`en_us.json` first) and the rule that all text goes through them
-- [ ] 1.7 Confirm every planned library supports 1.21.10 (Fabric API, Cloth Config, GeckoLib, Patchouli, Accessories or Trinkets, REI/EMI) and record the result here, replacing any that don't
+- [x] 1.1 Create the Fabric project skeleton for Minecraft 1.21.10 (Gradle, Fabric Loom, Java 21), pinned versions in `gradle.properties` — NEEDS TESTING: files written, the Java classes compile against stand-ins for the Fabric classes, and Gradle reads `settings.gradle`. The real build was NOT run (no network to Fabric's servers). `loader_version` and `loom_version` are unverified; Fabric API `0.135.0+1.21.10` is confirmed. A person must run `./gradlew build`
+- [x] 1.2 Write `fabric.mod.json` (mod id `darkages`, entrypoints for common and client, dependencies) — NEEDS TESTING: JSON validated; check that "Dark Ages" appears in the in-game mod list and the game does not refuse to load it
+- [x] 1.3 Set up the package layout from `AGENTS.md` (`api`, `core`, `content`, `client`, `network`, `config`, `compat`, `util`) — NEEDS TESTING: compiles against stand-ins; confirm it compiles in the real build (`client` lives in `src/client`)
+- [x] 1.4 Add `.gitignore`, `README.md`, `ASSETS.md`, `COMPAT.md`, `CHANGELOG.md` — tested by review only (plain text; no game test needed)
+- [ ] 1.4a Choose and add a `LICENSE` file (owner decision). Until then `fabric.mod.json` says `All-Rights-Reserved` and the README says no license is chosen
+- [x] 1.5 Add a GitHub Actions workflow that runs `./gradlew build` on every pull request — NEEDS TESTING: YAML validated; check that the "build" check runs and goes green on GitHub after the first push (a push of workflow files may need extra permission)
+- [x] 1.6 Set up the language files (`en_us.json` first) and the rule that all text goes through them — NEEDS TESTING: JSON validated; the rule is in `AGENTS.md` section 8. Real use starts with the first item (step 1.23)
+- [x] 1.7 Confirm every planned library supports 1.21.10 (Fabric API, Cloth Config, GeckoLib, Patchouli, Accessories or Trinkets, REI/EMI) and record the result here, replacing any that don't — NEEDS TESTING: only Fabric API is confirmed; the rest are unconfirmed or doubtful (Trinkets looks like it stops at 1.21.1). Results are in `docs/LIBRARIES.md`. A person must re-check each library on Modrinth before first use
 
 **Done when:** the empty mod builds, `runClient` launches a world with the mod loaded, `runServer` starts, and CI is green.
+
+**How to test 1A** (needs a computer with Java 21 and internet, about 10 minutes plus first-time downloads):
+1. `git pull`, then run `./gradlew build` (Windows: `gradlew.bat build`). Expect `BUILD SUCCESSFUL` and a jar in `build/libs/`.
+2. If it fails on a version (Loom, loader or Fabric API): open https://fabricmc.net/develop/template/ , choose Minecraft 1.21.10, copy the Loader, Loom and Fabric API versions into `gradle.properties`, and try again. If it fails on Gradle itself, use the Gradle version that page recommends in `gradle/wrapper/gradle-wrapper.properties`. Write what you changed in the Decisions log below.
+3. `./gradlew runClient`: the game should start. Check the mods list for "Dark Ages", create a new world, and look for the log line `Dark Ages is loading.` and `Dark Ages client is loading.`
+4. `./gradlew runServer`: the first run stops and asks you to accept the EULA in `run/eula.txt`. Set `eula=true`, run again, and the server should start with `Dark Ages is loading.` and no client-only crash.
+5. Check the **build** check on GitHub is green.
+6. If all of this works, replace each `NEEDS TESTING` note above with `— tested by <name>, <date>`.
 
 ### 1B. Core framework
 - [ ] 1.8 Public API skeleton in `api/`: registries for ages, techs, quests, and a version constant for the API
@@ -195,3 +208,7 @@ Record important decisions so nobody has to ask again.
 | 2026-12-09 | Core mod plus separate addons, built on a public API |
 | 2026-12-09 | Mod follows Islamic content rules (see `AGENTS.md` section 3) |
 | 2026-12-09 | Compatibility is best-effort and time-boxed (see `AGENTS.md` section 5) |
+| 2026-12-09 | Mojang official mappings instead of Yarn: no Yarn build number to guess, and Mojang names exist for every version |
+| 2026-12-09 | Fabric API `0.135.0+1.21.10` confirmed. Loom `1.11-SNAPSHOT`, loader `0.19.5` and Gradle `8.14.3` are best guesses, not verified (see How to test 1A) |
+| 2026-12-09 | Only Fabric API is a dependency for now; other libraries are added when needed, after confirming 1.21.10 support (`docs/LIBRARIES.md`) |
+| 2026-12-09 | Work is marked `NEEDS TESTING` until a real person has run it in the game (`AGENTS.md` section 14) |

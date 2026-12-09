@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "darkages",
+  "version": "${version}",
+  "name": "Dark Ages",
+  "description": "A civilization-progression mod: advance from the Stone Age to the Space Age through ages, tech trees, quests, kingdoms and exploration.",
+  "authors": [
+    "hmode1k"
+  ],
+  "contact": {
+    "homepage": "https://github.com/hmode1k/DarkAgesMod",
+    "sources": "https://github.com/hmode1k/DarkAgesMod",
+    "issues": "https://github.com/hmode1k/DarkAgesMod/issues"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.darkages.DarkAges"
+    ],
+    "client": [
+      "com.darkages.client.DarkAgesClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
