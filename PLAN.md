@@ -1,0 +1,197 @@
+# PLAN.md — Dark Ages Mod Roadmap
+
+The step-by-step plan for building the mod. Read `AGENTS.md` first: its rules apply to every step here.
+
+## How to use this file
+
+1. Find the first unchecked step (`[ ]`). That is the next thing to build.
+2. Say who is working on it by adding your name after the step, for example `(Hmode)`, so two people don't build the same thing.
+3. Build it on a branch, test it (see "Build and test" in `AGENTS.md`), and open a pull request.
+4. When the pull request is merged, change `[ ]` to `[x]` in the same pull request or right after it.
+5. If a step turns out too big, split it into sub-steps here instead of leaving it half done.
+6. If you find something missing, add it to the **Backlog** at the bottom. Do not build it early.
+
+Status marks: `[ ]` not started · `[~]` in progress · `[x]` done
+
+Do not start a phase until the previous one is playable and tested. Steps inside a phase go in order unless a step says otherwise.
+
+## Current status
+
+**Current phase:** Phase 1, milestone 1A (project setup)
+**Last updated:** 2026-12-09
+
+---
+
+## Phase 1: Foundation, Stone Age and Bronze Age
+
+### 1A. Project setup
+- [ ] 1.1 Create the Fabric project skeleton for Minecraft 1.21.10 (Gradle, Fabric Loom, Java 21), pinned versions in `gradle.properties`
+- [ ] 1.2 Write `fabric.mod.json` (mod id `darkages`, entrypoints for common and client, dependencies)
+- [ ] 1.3 Set up the package layout from `AGENTS.md` (`api`, `core`, `content`, `client`, `network`, `config`, `compat`, `util`)
+- [ ] 1.4 Add `.gitignore`, `LICENSE`, `README.md`, `ASSETS.md`, `COMPAT.md`, `CHANGELOG.md`
+- [ ] 1.5 Add a GitHub Actions workflow that runs `./gradlew build` on every pull request
+- [ ] 1.6 Set up the language files (`en_us.json` first) and the rule that all text goes through them
+- [ ] 1.7 Confirm every planned library supports 1.21.10 (Fabric API, Cloth Config, GeckoLib, Patchouli, Accessories or Trinkets, REI/EMI) and record the result here, replacing any that don't
+
+**Done when:** the empty mod builds, `runClient` launches a world with the mod loaded, `runServer` starts, and CI is green.
+
+### 1B. Core framework
+- [ ] 1.8 Public API skeleton in `api/`: registries for ages, techs, quests, and a version constant for the API
+- [ ] 1.9 **Age system:** define an age (id, order, name, requirements), store each player's current age, persist it across saves and deaths, sync it to the client
+- [ ] 1.10 **Tech tree:** define a tech (id, age, prerequisites, unlocks), load techs from datapack JSON, store which techs a player has unlocked
+- [ ] 1.11 **Recipe and item gating:** locked recipes and crafting until the age or tech is reached, with a clear message explaining why; foreign items unlocked by default with the `darkages:age_locked/<age>` tags from `AGENTS.md` section 5
+- [ ] 1.12 **Research:** a way to spend resources or time to unlock techs
+- [ ] 1.13 **Quest system:** data-driven quest definitions (JSON), objective types (collect item, craft item, kill entity or entity tag, build or place, reach location), rewards (items, research points, age unlock), progress saved per player
+- [ ] 1.14 Config file with Cloth Config screen: difficulty, caps, event frequency, effects toggles (even if most options are placeholders)
+- [ ] 1.15 Developer commands for testing: set age, unlock tech, complete quest, reset progress
+- [ ] 1.16 Networking: sync age, techs and quest progress to the client
+- [ ] 1.17 Basic unit tests for tech tree rules, age requirements and quest conditions
+
+**Done when:** a test datapack can define one age, one tech and one quest, and the game enforces them in singleplayer and on a dedicated server.
+
+### 1C. UI and guidebook
+- [ ] 1.18 Quest book screen: chapters per age, quest list, progress, rewards, claim button
+- [ ] 1.19 Tech tree screen: nodes, prerequisites, locked and unlocked states
+- [ ] 1.20 Age progress indicator (simple HUD or book page)
+- [ ] 1.21 Patchouli guidebook with the first pages (how ages work, how to use the quest book)
+- [ ] 1.22 Recipe viewer support (REI or EMI) showing locked recipes with their age requirement
+
+**Done when:** a player can open the quest book and tech tree and see their real progress.
+
+### 1D. Stone Age content
+- [ ] 1.23 Materials and items: flint, bone, sticks, plant fiber, hide, and related drops
+- [ ] 1.24 Tools and weapons: flint knife, bone spear, club, sling, flint axe and pickaxe equivalents
+- [ ] 1.25 Fire by friction (fire starter item) and how it ties to the first smelting-free crafting
+- [ ] 1.26 Primitive buildings: hut, drying rack, campfire upgrades
+- [ ] 1.27 Hunting and gathering: new drops, a few wild animals
+- [ ] 1.28 Stone Age mobs: at least a few (for example wolves variants or wild boar), data-driven spawns, low-poly models
+- [ ] 1.29 **Stone Age boss:** giant cave bear (vanilla boss bar, data-driven loot, tagged `darkages:bosses`)
+- [ ] 1.30 Stone Age tech tree and quest chapter (from "make fire" to "defeat the cave bear" to "unlock the Bronze Age")
+- [ ] 1.31 Textures, models, sounds and lang entries for everything above; log sources in `ASSETS.md`
+
+**Done when:** a new player can play from an empty world through the full Stone Age chapter and unlock the Bronze Age.
+
+### 1E. Bronze Age content
+- [ ] 1.32 Ores and materials: copper, tin, bronze ingot; smelting furnace (multi-step smelting)
+- [ ] 1.33 Tools and weapons: bronze sword, axe, shield, javelin, pickaxe, shovel, hoe
+- [ ] 1.34 Bronze armor
+- [ ] 1.35 Tribal traders (simple villager-like NPC trading barter-style, no interest or gambling)
+- [ ] 1.36 Bronze Age mobs: for example raiders and tribal fighters
+- [ ] 1.37 **Bronze Age boss:** raider warlord
+- [ ] 1.38 First structure: a small tribal camp (data-driven worldgen, configurable spacing, tagged biomes)
+- [ ] 1.39 Bronze Age tech tree and quest chapter
+- [ ] 1.40 Textures, models, sounds and lang entries; update `ASSETS.md`
+
+**Done when:** the player can progress Stone to Bronze to the unlock of the Iron Age, with bosses and quests working.
+
+### 1F. Phase 1 polish and release
+- [ ] 1.41 Balance pass (age length, tool stats, drop rates), numbers kept in data and config
+- [ ] 1.42 Performance pass on a low-end client and a dedicated server; fix anything over budget
+- [ ] 1.43 Compatibility pass: test with a few boss, weapon and tool, and structure mods; record results in `COMPAT.md`
+- [ ] 1.44 Content rules check: review all names, text, lore and assets against `AGENTS.md` section 3
+- [ ] 1.45 Write the changelog and tag version `0.1.0`
+
+---
+
+## Phase 2: Iron Age and Kingdoms
+
+- [ ] 2.1 Iron ores, smelting, iron tools, weapons and armor (longsword, mace, crossbow, war hammer)
+- [ ] 2.2 Kingdom core block: founding a kingdom, claimed borders, per-player or per-team ownership
+- [ ] 2.3 Kingdom data: name, members, level, storage of resources, persisted on the server
+- [ ] 2.4 NPC citizens: base entity with jobs (farmer, builder, guard, crafter), staggered AI, hard cap per kingdom
+- [ ] 2.5 NPC needs and happiness (food, housing, safety), kept simple and cheap
+- [ ] 2.6 Buildings: castle blocks, walls, gates, workstations for each job
+- [ ] 2.7 Horses and carts
+- [ ] 2.8 Iron Age mobs, structures and **boss: siege-golem commander**
+- [ ] 2.9 Iron Age tech tree and quest chapter, kingdom quest line
+- [ ] 2.10 Multiplayer: shared kingdoms, permissions, protection from griefing
+- [ ] 2.11 Balance, performance and compatibility passes, release `0.2.0`
+
+## Phase 3: Wars and Sieges
+
+- [ ] 3.1 Barbarian raid events against kingdoms (data-driven strength, hard caps)
+- [ ] 3.2 Defense: guards, walls and towers that actually matter in raids
+- [ ] 3.3 Siege equipment: catapult, ram, siege tower (limited unit counts)
+- [ ] 3.4 War declaration between kingdoms and players, war rules and war end conditions
+- [ ] 3.5 Alliances and treaties for multiplayer
+- [ ] 3.6 Anti-grief and safety rules (opt-in PvP wars, protected zones, time limits)
+- [ ] 3.7 Quests and rewards for defense and conquest
+- [ ] 3.8 Balance, performance and compatibility passes, release `0.3.0`
+
+## Phase 4: Plague, Famine, Economy and Trade
+
+- [ ] 4.1 Event system: random events with config frequency and an off switch
+- [ ] 4.2 Plague: disease spreading between NPCs, symptoms, effects on the kingdom
+- [ ] 4.3 Cures: herbal remedies first, medicine and research later
+- [ ] 4.4 Famine: crop failure and food shortage, food storage mechanics
+- [ ] 4.5 Metal coins and a currency system
+- [ ] 4.6 Markets and shops (player and NPC)
+- [ ] 4.7 Trade caravans between villages and kingdoms, raidable
+- [ ] 4.8 Dynamic prices based on resource scarcity (no interest, no gambling)
+- [ ] 4.9 Quests, balance, performance and compatibility passes, release `0.4.0`
+
+## Phase 5: Arcane Arts and Exploration
+
+- [ ] 5.1 Energy crystals and the arcane resource system (see `AGENTS.md` section 3 for limits)
+- [ ] 5.2 Spells and staffs: fire, ice, lightning, with a clear unlock path
+- [ ] 5.3 Stone and clay guardians (constructs that protect, never created life or people)
+- [ ] 5.4 Arcane arts fading as technology advances; rare hybrid items that remain
+- [ ] 5.5 Ancient maps, buried treasure and discovery quests
+- [ ] 5.6 Ruins of extinct civilizations (ruins, libraries and machines only)
+- [ ] 5.7 Dimension: **Upper Ruins** (advanced ancient technology)
+- [ ] 5.8 Dimension: **Echo Realm** (mythical creatures, no worship or spirits of the dead)
+- [ ] 5.9 Quests, bosses, balance, performance and compatibility passes, release `0.5.0`
+
+## Phase 6: Steam, Electric and Space Ages
+
+- [ ] 6.1 Steam Age: steam engines, boiler and pressure mechanics, steam tools, factories
+- [ ] 6.2 Trains and rails (toggleable in config, performance tested)
+- [ ] 6.3 **Steam Age boss:** runaway steam titan
+- [ ] 6.4 Electric Age: generators, wires, power networks, lighting, machines, electric tools
+- [ ] 6.5 Aircraft (toggleable in config, performance tested)
+- [ ] 6.6 **Electric Age boss:** rogue power-grid construct
+- [ ] 6.7 Space Age: rockets, launch pads, new planets as dimensions, futuristic tools
+- [ ] 6.8 **Space Age boss:** alien guardian
+- [ ] 6.9 Quest chapters for all three ages, balance, performance and compatibility passes, release `0.6.0`
+
+## Phase 7: Polish and 1.0
+
+- [ ] 7.1 Full playthrough test from Stone Age to Space Age in singleplayer and multiplayer
+- [ ] 7.2 Full performance pass on low-end and mid-range devices
+- [ ] 7.3 Full content rules review (`AGENTS.md` section 3)
+- [ ] 7.4 Full compatibility test list in `COMPAT.md`
+- [ ] 7.5 Arabic and other language files
+- [ ] 7.6 Public API documentation and example addon
+- [ ] 7.7 Release `1.0.0`
+
+---
+
+## Addons (separate repos, after the core is stable)
+
+Built on the public API. Not part of the core.
+
+- [ ] A.1 Example addon template (shows how to register an age, a tech and a quest)
+- [ ] A.2 Extra ages
+- [ ] A.3 More spell packs and magic schools
+- [ ] A.4 Armor and weapon packs
+- [ ] A.5 Extra bosses and boss dungeons
+- [ ] A.6 Extra civilizations (architecture, units, tech)
+- [ ] A.7 Extra dimensions and biomes
+- [ ] A.8 Cosmetic packs (skins, banners, building sets)
+
+## Backlog (ideas not yet scheduled)
+
+Add new ideas here. Move them into a phase only after discussing it.
+
+-
+
+## Decisions log
+
+Record important decisions so nobody has to ask again.
+
+| Date | Decision |
+|---|---|
+| 2026-12-09 | Fabric, Minecraft 1.21.10, Java 21 |
+| 2026-12-09 | Core mod plus separate addons, built on a public API |
+| 2026-12-09 | Mod follows Islamic content rules (see `AGENTS.md` section 3) |
+| 2026-12-09 | Compatibility is best-effort and time-boxed (see `AGENTS.md` section 5) |

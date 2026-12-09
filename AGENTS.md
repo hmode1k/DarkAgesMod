@@ -188,6 +188,8 @@ Build step by step. Do not start a later phase until the current one is playable
 
 Anything not in the current phase goes into an issue, not into the code.
 
+The detailed step-by-step roadmap is in `PLAN.md`. Before starting work, find the next unchecked step there and put your name on it. When your pull request is merged, mark the step done. Keep `PLAN.md` accurate: it is how everyone knows where the project is.
+
 ## 13. Notes for AI assistants
 
 - Read this file and the existing code before writing anything. Match existing patterns.
