@@ -29,20 +29,20 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 ## Phase 1: Foundation, Stone Age and Bronze Age
 
 ### 1A. Project setup
-- [x] 1.1 Create the Fabric project skeleton for Minecraft 1.21.10 (Gradle, Fabric Loom, Java 21), pinned versions in `gradle.properties` — NEEDS TESTING: `./gradlew build` PASSED on GitHub Actions (run 48399612884, Gradle 8.14.3, Loom 1.11-SNAPSHOT, loader 0.19.5, Fabric API 0.135.0+1.21.10), so the versions work. Still to check by a person: `runClient` and `runServer` actually start (see How to test 1A)
+- [x] 1.1 Create the Fabric project skeleton for Minecraft 1.20.1 (Gradle, Fabric Loom, Java 17), pinned versions in `gradle.properties` — NEEDS TESTING: `./gradlew build` passed on GitHub Actions (run 48399612884) when the project still targeted Minecraft 1.21.10; it was then switched to 1.20.1 (see Decisions log), and the CI result for 1.20.1 is noted below. Still to check by a person: `runClient` and `runServer` actually start (see How to test 1A)
 - [x] 1.2 Write `fabric.mod.json` (mod id `darkages`, entrypoints for common and client, dependencies) — NEEDS TESTING: JSON validated; check that "Dark Ages" appears in the in-game mod list and the game does not refuse to load it
 - [x] 1.3 Set up the package layout from `AGENTS.md` (`api`, `core`, `content`, `client`, `network`, `config`, `compat`, `util`) — NEEDS TESTING: compiles in the real build on GitHub Actions (run 48399612884); still to check by a person: both entrypoints run in the game (`client` lives in `src/client`)
 - [x] 1.4 Add `.gitignore`, `README.md`, `ASSETS.md`, `COMPAT.md`, `CHANGELOG.md` — tested by review only (plain text; no game test needed)
 - [ ] 1.4a Choose and add a `LICENSE` file (owner decision). Until then `fabric.mod.json` says `All-Rights-Reserved` and the README says no license is chosen
 - [x] 1.5 Add a GitHub Actions workflow that runs `./gradlew build` on every pull request — verified: the workflow ran on the first push and finished green (run 48399612884)
 - [x] 1.6 Set up the language files (`en_us.json` first) and the rule that all text goes through them — NEEDS TESTING: JSON validated; the rule is in `AGENTS.md` section 8. Real use starts with the first item (step 1.23)
-- [x] 1.7 Confirm every planned library supports 1.21.10 (Fabric API, Cloth Config, GeckoLib, Patchouli, Accessories or Trinkets, REI/EMI) and record the result here, replacing any that don't — NEEDS TESTING: only Fabric API is confirmed; the rest are unconfirmed or doubtful (Trinkets looks like it stops at 1.21.1). Results are in `docs/LIBRARIES.md`. A person must re-check each library on Modrinth before first use
+- [x] 1.7 Confirm every planned library supports 1.20.1 (Fabric API, Cloth Config, GeckoLib, Patchouli, Accessories or Trinkets, REI/EMI) and record the result here, replacing any that don't — NEEDS TESTING: redone for 1.20.1 on 2026-12-10. Fabric API `0.92.11+1.20.1` and Trinkets `3.7.0` are confirmed on Modrinth; the others are expected to exist for 1.20.1 but are not confirmed yet. Results are in `docs/LIBRARIES.md`. A person must re-check each library on Modrinth before first use
 
 **Done when:** the empty mod builds, `runClient` launches a world with the mod loaded, `runServer` starts, and CI is green.
 
-**How to test 1A** (needs a computer with Java 21 and internet, about 10 minutes plus first-time downloads):
+**How to test 1A** (needs a computer with JDK 17 or newer, such as your JDK 21, and internet; about 10 minutes plus first-time downloads. Do not use Java 26: Gradle 8.14 does not support it):
 1. `git pull`, then run `./gradlew build` (Windows: `gradlew.bat build`). Expect `BUILD SUCCESSFUL` and a jar in `build/libs/`.
-2. If it fails on a version (Loom, loader or Fabric API): open https://fabricmc.net/develop/template/ , choose Minecraft 1.21.10, copy the Loader, Loom and Fabric API versions into `gradle.properties`, and try again. If it fails on Gradle itself, use the Gradle version that page recommends in `gradle/wrapper/gradle-wrapper.properties`. Write what you changed in the Decisions log below.
+2. If it fails on a version (Loom, loader or Fabric API): open https://fabricmc.net/develop/template/ , choose Minecraft 1.20.1, copy the Loader, Loom and Fabric API versions into `gradle.properties`, and try again. If it fails on Gradle itself, use the Gradle version that page recommends in `gradle/wrapper/gradle-wrapper.properties`. Write what you changed in the Decisions log below.
 3. `./gradlew runClient`: the game should start. Check the mods list for "Dark Ages", create a new world, and look for the log line `Dark Ages is loading.` and `Dark Ages client is loading.`
 4. `./gradlew runServer`: the first run stops and asks you to accept the EULA in `run/eula.txt`. Set `eula=true`, run again, and the server should start with `Dark Ages is loading.` and no client-only crash.
 5. Check the **build** check on GitHub is green.
@@ -211,5 +211,6 @@ Record important decisions so nobody has to ask again.
 | 2026-12-09 | Mojang official mappings instead of Yarn: no Yarn build number to guess, and Mojang names exist for every version |
 | 2026-12-09 | Versions in use: Fabric API `0.135.0+1.21.10`, Loom `1.11-SNAPSHOT`, loader `0.19.5`, Gradle `8.14.3`. `./gradlew build` passes on GitHub Actions; in-game launch still needs a person to test |
 | 2026-12-09 | Only Fabric API is a dependency for now; other libraries are added when needed, after confirming 1.21.10 support (`docs/LIBRARIES.md`) |
-| 2026-12-10 | Accessory slots use Trinkets Updated (the original Trinkets has no 1.21.10 build). Confirm the exact version before first use |
+| 2026-12-10 | Accessory slots use Trinkets Updated (the original Trinkets has no 1.21.10 build). Confirm the exact version before first use. **Superseded** by the next row |
+| 2026-12-10 | **Minecraft version changed from 1.21.10 to 1.20.1** (owner decision: more mods available). Java target 17, Fabric API `0.92.11+1.20.1`. Accessory slots go back to the original Trinkets 3.7.0, which supports 1.20.1. Only Fabric mods are compatible, not Forge |
 | 2026-12-09 | Work is marked `NEEDS TESTING` until a real person has run it in the game (`AGENTS.md` section 14) |

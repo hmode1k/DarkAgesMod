@@ -1,6 +1,6 @@
 # Dark Ages
 
-A Fabric mod for Minecraft 1.21.10 that adds a civilization-progression system. Start in the Stone Age and advance through six ages (Stone, Bronze, Iron, Steam, Electric, Space). Each age unlocks new tools, mobs, mechanics and a tech tree, guided by a quest book. Later phases add kingdoms, wars, plague and famine, an economy, arcane arts and exploration.
+A Fabric mod for Minecraft 1.20.1 that adds a civilization-progression system. Start in the Stone Age and advance through six ages (Stone, Bronze, Iron, Steam, Electric, Space). Each age unlocks new tools, mobs, mechanics and a tech tree, guided by a quest book. Later phases add kingdoms, wars, plague and famine, an economy, arcane arts and exploration.
 
 > **Status:** early development (Phase 1, project setup). Nothing is playable yet.
 
@@ -13,7 +13,7 @@ Read these first, in this order:
 
 ## Requirements
 
-- Java 21 (JDK)
+- JDK 17 or newer (up to 24). JDK 21 works fine. Java 26 does not work with the Gradle version we use
 - Git
 - An IDE such as IntelliJ IDEA (recommended)
 

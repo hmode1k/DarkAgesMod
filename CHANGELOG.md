@@ -4,4 +4,4 @@ All notable changes are listed here, newest first. Changes to the public API (`c
 
 ## Unreleased
 
-- Project skeleton: Fabric project for Minecraft 1.21.10, entrypoints, package layout, CI build.
+- Project skeleton: Fabric project for Minecraft 1.20.1, entrypoints, package layout, CI build.
