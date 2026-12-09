@@ -48,8 +48,9 @@ processResources {
     }
 }
 
-// Minecraft 1.20.1 runs on Java 17. Any JDK 17 or newer can build it: "release = 17"
-// makes newer JDKs produce Java 17 code and hides newer Java APIs.
+// Minecraft 1.20.1 runs on Java 17, so the mod is compiled as Java 17 code ("release = 17").
+// The build tools are different: Fabric Loom 1.11 needs Gradle to run on JDK 21 or newer,
+// so build with JDK 21 (a newer JDK works until Gradle 8.14 stops supporting it).
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 17
     it.options.encoding = 'UTF-8'

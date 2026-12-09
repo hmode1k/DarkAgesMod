@@ -40,7 +40,7 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 
 **Done when:** the empty mod builds, `runClient` launches a world with the mod loaded, `runServer` starts, and CI is green.
 
-**How to test 1A** (needs a computer with JDK 17 or newer, such as your JDK 21, and internet; about 10 minutes plus first-time downloads. Do not use Java 26: Gradle 8.14 does not support it):
+**How to test 1A** (needs a computer with JDK 21 and internet; about 10 minutes plus first-time downloads. JDK 17 is too old for the build tools, and Java 26 is too new for Gradle 8.14):
 1. `git pull`, then run `./gradlew build` (Windows: `gradlew.bat build`). Expect `BUILD SUCCESSFUL` and a jar in `build/libs/`.
 2. If it fails on a version (Loom, loader or Fabric API): open https://fabricmc.net/develop/template/ , choose Minecraft 1.20.1, copy the Loader, Loom and Fabric API versions into `gradle.properties`, and try again. If it fails on Gradle itself, use the Gradle version that page recommends in `gradle/wrapper/gradle-wrapper.properties`. Write what you changed in the Decisions log below.
 3. `./gradlew runClient`: the game should start. Check the mods list for "Dark Ages", create a new world, and look for the log line `Dark Ages is loading.` and `Dark Ages client is loading.`
@@ -212,5 +212,5 @@ Record important decisions so nobody has to ask again.
 | 2026-12-09 | Versions in use: Fabric API `0.135.0+1.21.10`, Loom `1.11-SNAPSHOT`, loader `0.19.5`, Gradle `8.14.3`. `./gradlew build` passes on GitHub Actions; in-game launch still needs a person to test |
 | 2026-12-09 | Only Fabric API is a dependency for now; other libraries are added when needed, after confirming 1.21.10 support (`docs/LIBRARIES.md`) |
 | 2026-12-10 | Accessory slots use Trinkets Updated (the original Trinkets has no 1.21.10 build). Confirm the exact version before first use. **Superseded** by the next row |
-| 2026-12-10 | **Minecraft version changed from 1.21.10 to 1.20.1** (owner decision: more mods available). Java target 17, Fabric API `0.92.11+1.20.1`. Accessory slots go back to the original Trinkets 3.7.0, which supports 1.20.1. Only Fabric mods are compatible, not Forge |
+| 2026-12-10 | **Minecraft version changed from 1.21.10 to 1.20.1** (owner decision: more mods available). Java target 17 (build still needs JDK 21 because of Loom 1.11), Fabric API `0.92.11+1.20.1`. Accessory slots go back to the original Trinkets 3.7.0, which supports 1.20.1. Only Fabric mods are compatible, not Forge |
 | 2026-12-09 | Work is marked `NEEDS TESTING` until a real person has run it in the game (`AGENTS.md` section 14) |

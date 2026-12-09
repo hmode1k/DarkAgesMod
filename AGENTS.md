@@ -14,7 +14,8 @@ The **core mod** ships the framework and the main content. Everything else (extr
 |---|---|
 | Minecraft | 1.20.1 |
 | Loader | Fabric (Fabric Loader + Fabric API) |
-| Language | Java 17 (Minecraft 1.20.1 runs on Java 17). Any JDK 17 to 24 can build it, and `build.gradle` makes newer JDKs produce Java 17 code |
+| Language | Java 17 code (Minecraft 1.20.1 runs on Java 17; `build.gradle` compiles with `release = 17`) |
+| Build JDK | JDK 21 (21 to 24). Fabric Loom 1.11 needs Gradle to run on JDK 21 or newer, and Gradle 8.14 does not support Java 25 or 26. JDK 17 alone will not build the project |
 | Build | Gradle with Fabric Loom |
 | Mappings | Mojang official mappings (`loom.officialMojangMappings()`). Most online tutorials use Yarn names, so expect class and method names to differ. Do not mix the two. |
 | Environment | Client and server (dedicated server must work) |
@@ -233,4 +234,4 @@ Everything needed to continue is in this repo. Do this every time, so nobody has
 5. At the end of the work, update `PLAN.md`: tick the step (with a `NEEDS TESTING` note if it applies), update **Current status** and **Last updated**, add anything new to the Backlog, and record any decision in the Decisions log.
 6. Commit and push. Do not leave finished work only on your own machine or only in a chat.
 
-If you are an AI assistant with a build environment, check first whether the build can run (JDK 17 or newer present, network able to reach `maven.fabricmc.net`). If it cannot, do not pretend it did. Build the files carefully, check what you can, mark the step `NEEDS TESTING`, and tell the user exactly what could not be checked and how to fix the environment if that is possible.
+If you are an AI assistant with a build environment, check first whether the build can run (JDK 21 present, network able to reach `maven.fabricmc.net`). If it cannot, do not pretend it did. Build the files carefully, check what you can, mark the step `NEEDS TESTING`, and tell the user exactly what could not be checked and how to fix the environment if that is possible.

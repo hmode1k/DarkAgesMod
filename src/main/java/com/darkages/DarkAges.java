@@ -1,5 +1,7 @@
 package com.darkages;
 
+import com.darkages.core.age.Ages;
+import com.darkages.core.command.DarkAgesCommands;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,5 +17,7 @@ public class DarkAges implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Dark Ages is loading.");
+        Ages.bootstrap();
+        DarkAgesCommands.register();
     }
 }

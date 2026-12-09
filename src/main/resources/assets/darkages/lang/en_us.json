@@ -1,3 +1,15 @@
 {
-  "mod.darkages.name": "Dark Ages"
+  "mod.darkages.name": "Dark Ages",
+
+  "age.darkages.stone": "Stone Age",
+  "age.darkages.bronze": "Bronze Age",
+  "age.darkages.iron": "Iron Age",
+  "age.darkages.steam": "Steam Age",
+  "age.darkages.electric": "Electric Age",
+  "age.darkages.space": "Space Age",
+
+  "commands.darkages.age.get": "%s is in the %s",
+  "commands.darkages.age.set": "Set the age of %s to the %s",
+  "commands.darkages.age.unchanged": "%s is already in the %s",
+  "commands.darkages.age.unknown": "Unknown age: %s"
 }

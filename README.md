@@ -13,7 +13,7 @@ Read these first, in this order:
 
 ## Requirements
 
-- JDK 17 or newer (up to 24). JDK 21 works fine. Java 26 does not work with the Gradle version we use
+- JDK 21 (21 up to 24 also work). JDK 17 is too old for the build tools, and Java 25 or 26 is too new for the Gradle version we use. The mod itself targets Java 17, as Minecraft 1.20.1 does
 - Git
 - An IDE such as IntelliJ IDEA (recommended)
 
