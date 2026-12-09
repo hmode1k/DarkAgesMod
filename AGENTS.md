@@ -64,7 +64,7 @@ Do not rewrite what a maintained library already does well. Planned dependencies
 - Cloth Config (config screens)
 - GeckoLib (animated mobs and NPCs)
 - Patchouli (guidebook and lore pages)
-- Accessories or Trinkets (ring and amulet slots)
+- Trinkets Updated (ring and amulet slots). Use this, not the original Trinkets, which has no 1.21.10 build. Accessories is the fallback
 - REI / EMI integration (recipe viewing)
 
 Before adding any dependency: check it supports 1.21.10, check its license, add it in `gradle.properties` and `fabric.mod.json`, and say why in the pull request. Prefer optional integration over hard dependency when the feature is a nice-to-have.

@@ -211,4 +211,5 @@ Record important decisions so nobody has to ask again.
 | 2026-12-09 | Mojang official mappings instead of Yarn: no Yarn build number to guess, and Mojang names exist for every version |
 | 2026-12-09 | Versions in use: Fabric API `0.135.0+1.21.10`, Loom `1.11-SNAPSHOT`, loader `0.19.5`, Gradle `8.14.3`. `./gradlew build` passes on GitHub Actions; in-game launch still needs a person to test |
 | 2026-12-09 | Only Fabric API is a dependency for now; other libraries are added when needed, after confirming 1.21.10 support (`docs/LIBRARIES.md`) |
+| 2026-12-10 | Accessory slots use Trinkets Updated (the original Trinkets has no 1.21.10 build). Confirm the exact version before first use |
 | 2026-12-09 | Work is marked `NEEDS TESTING` until a real person has run it in the game (`AGENTS.md` section 14) |
