@@ -219,7 +219,7 @@ The person or tool that writes a step often cannot run Minecraft (an AI assistan
 - Only a real person who ran the game may remove a `NEEDS TESTING` note. An AI assistant never removes one, and never writes "tested" for something it could not run.
 - A milestone is **not done** while any step in it still says `NEEDS TESTING`. Do not tag a release while any step says `NEEDS TESTING`.
 - Do not start the next milestone while the previous one has untested steps, unless the project owner says to. Bugs pile up when untested work is built on top of untested work.
-- Things an AI can honestly verify without the game: JSON and file syntax, that code compiles (only if it could really run the build), that unit tests pass, that paths and names match. Write exactly which of these were checked. If the build could not be run, say so.
+- Things an AI can honestly verify without the game: JSON and file syntax, that code compiles (only if it could really run the build), that unit tests pass, that paths and names match. Write exactly which of these were checked. If the build could not be run, say so. If the local machine has no network but the repo is on GitHub, the **build** workflow in GitHub Actions is a real build: push, then read the result (for example `gh run list` and `gh run view <id>`) and quote the run number in the `PLAN.md` note. A green build proves it compiles, not that it works in the game.
 - When a step is written by an AI that could not build the project, the pull request or commit message must say: "Not compiled" or "Compiled but not run in game".
 
 ## 15. Starting a session (new chat, new machine, new helper)
