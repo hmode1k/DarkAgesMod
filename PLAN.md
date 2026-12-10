@@ -19,17 +19,17 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 
 ## Current status
 
-**Current phase:** Phase 1, milestone 1A (project setup): built, waiting for a person to test it
-**Next step:** test 1A using "How to test 1A" below, then decide the license (1.4a). Do not start 1B until 1A is tested
-**Open questions:** which license to use. (The Loom, loader and Gradle versions are now confirmed by a green CI build; only in-game testing is left)
-**Last updated:** 2026-12-09
+**Current phase:** Phase 1. Milestone 1A (project setup) is built and 1B (core framework) is started: age system and age commands are built. Everything below marked `NEEDS TESTING` still needs a person to run the game (owner chose to test 1A and the start of 1B together)
+**Next step:** test 1A and "How to test 1B so far", then continue 1B with step 1.10 (tech tree). Also decide the license (1.4a)
+**Open questions:** which license to use
+**Last updated:** 2026-12-10
 
 ---
 
 ## Phase 1: Foundation, Stone Age and Bronze Age
 
 ### 1A. Project setup
-- [x] 1.1 Create the Fabric project skeleton for Minecraft 1.20.1 (Gradle, Fabric Loom, Java 17), pinned versions in `gradle.properties` — NEEDS TESTING: `./gradlew build` passed on GitHub Actions (run 48399612884) when the project still targeted Minecraft 1.21.10; it was then switched to 1.20.1 (see Decisions log), and the CI result for 1.20.1 is noted below. Still to check by a person: `runClient` and `runServer` actually start (see How to test 1A)
+- [x] 1.1 Create the Fabric project skeleton for Minecraft 1.20.1 (Gradle, Fabric Loom, Java 17), pinned versions in `gradle.properties` — NEEDS TESTING: `./gradlew build` passed on GitHub Actions (run 48399612884) when the project still targeted Minecraft 1.21.10; it was then switched to 1.20.1 (see Decisions log), and `./gradlew build` also passes on 1.20.1 (run 48435586614, JDK 21, Loom 1.11-SNAPSHOT, Fabric API 0.92.11+1.20.1). Still to check by a person: `runClient` and `runServer` actually start (see How to test 1A)
 - [x] 1.2 Write `fabric.mod.json` (mod id `darkages`, entrypoints for common and client, dependencies) — NEEDS TESTING: JSON validated; check that "Dark Ages" appears in the in-game mod list and the game does not refuse to load it
 - [x] 1.3 Set up the package layout from `AGENTS.md` (`api`, `core`, `content`, `client`, `network`, `config`, `compat`, `util`) — NEEDS TESTING: compiles in the real build on GitHub Actions (run 48399612884); still to check by a person: both entrypoints run in the game (`client` lives in `src/client`)
 - [x] 1.4 Add `.gitignore`, `README.md`, `ASSETS.md`, `COMPAT.md`, `CHANGELOG.md` — tested by review only (plain text; no game test needed)
@@ -49,18 +49,29 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 6. If all of this works, replace each `NEEDS TESTING` note above with `— tested by <name>, <date>`.
 
 ### 1B. Core framework
-- [ ] 1.8 Public API skeleton in `api/`: registries for ages, techs, quests, and a version constant for the API
-- [ ] 1.9 **Age system:** define an age (id, order, name, requirements), store each player's current age, persist it across saves and deaths, sync it to the client
+- [x] 1.8 Public API skeleton in `api/`: API version constant, age registry and the age-changed event (the tech and quest registries are added by steps 1.10 and 1.13) — NEEDS TESTING: compiles on GitHub Actions (run 48435586614); a person must check that the six ages exist in the game (see How to test 1B)
+- [x] 1.9 **Age system:** define an age (id, order, name), store each player's current age, persist it across saves and deaths (age requirements come with the quests in 1.13, and syncing to the client comes with 1.16) — NEEDS TESTING: compiles on GitHub Actions (run 48435586614); a person must check that the age is saved after relogging, restarting and dying (see How to test 1B)
 - [ ] 1.10 **Tech tree:** define a tech (id, age, prerequisites, unlocks), load techs from datapack JSON, store which techs a player has unlocked
 - [ ] 1.11 **Recipe and item gating:** locked recipes and crafting until the age or tech is reached, with a clear message explaining why; foreign items unlocked by default with the `darkages:age_locked/<age>` tags from `AGENTS.md` section 5
 - [ ] 1.12 **Research:** a way to spend resources or time to unlock techs
 - [ ] 1.13 **Quest system:** data-driven quest definitions (JSON), objective types (collect item, craft item, kill entity or entity tag, build or place, reach location), rewards (items, research points, age unlock), progress saved per player
 - [ ] 1.14 Config file with Cloth Config screen: difficulty, caps, event frequency, effects toggles (even if most options are placeholders)
-- [ ] 1.15 Developer commands for testing: set age, unlock tech, complete quest, reset progress
+- [~] 1.15 Developer commands for testing: set age, unlock tech, complete quest, reset progress — partly done: `/darkages age get` and `/darkages age set` exist (NEEDS TESTING with 1.9); the tech, quest and reset commands come with their systems
 - [ ] 1.16 Networking: sync age, techs and quest progress to the client
 - [ ] 1.17 Basic unit tests for tech tree rules, age requirements and quest conditions
 
 **Done when:** a test datapack can define one age, one tech and one quest, and the game enforces them in singleplayer and on a dedicated server.
+
+**How to test 1B so far** (steps 1.8, 1.9 and the age commands; test together with 1A):
+1. Start a client with `./gradlew runClient` and make a new world with cheats on (Creative, "Allow Commands").
+2. Run `/darkages age get`. Expect: "<your name> is in the Stone Age".
+3. Type `/darkages age set @s ` and press Tab. Expect the six ages to be suggested (`darkages:stone` to `darkages:space`).
+4. Run `/darkages age set @s darkages:bronze`, then `/darkages age get`. Expect the Bronze Age. Run the same `set` again. Expect "already in the Bronze Age".
+5. Run `/darkages age set @s darkages:nonsense`. Expect "Unknown age".
+6. Save and quit, reopen the world, run `/darkages age get`. Expect the Bronze Age still.
+7. Die (for example `/kill @s`), respawn, run `/darkages age get`. Expect the Bronze Age still.
+8. On a dedicated server (`./gradlew runServer`), repeat 2 to 6 from the server console or as an operator, and check that a normal player (not an operator) cannot use `set`.
+9. If it all works, replace the `NEEDS TESTING` notes on 1.8, 1.9 and 1.15 with `— tested by <name>, <date>`.
 
 ### 1C. UI and guidebook
 - [ ] 1.18 Quest book screen: chapters per age, quest list, progress, rewards, claim button
