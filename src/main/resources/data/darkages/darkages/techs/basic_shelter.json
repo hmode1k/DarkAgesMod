@@ -1,0 +1,5 @@
+{
+  "age": "darkages:stone",
+  "prerequisites": ["darkages:fire_making"],
+  "icon": "minecraft:hay_block"
+}

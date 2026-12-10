@@ -1,0 +1,5 @@
+{
+  "age": "darkages:stone",
+  "prerequisites": ["darkages:flint_tools"],
+  "icon": "minecraft:bone"
+}

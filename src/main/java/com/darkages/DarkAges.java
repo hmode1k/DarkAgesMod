@@ -2,7 +2,10 @@ package com.darkages;
 
 import com.darkages.core.age.Ages;
 import com.darkages.core.command.DarkAgesCommands;
+import com.darkages.core.tech.TechLoader;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.minecraft.server.packs.PackType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,6 +21,7 @@ public class DarkAges implements ModInitializer {
     public void onInitialize() {
         LOGGER.info("Dark Ages is loading.");
         Ages.bootstrap();
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new TechLoader());
         DarkAgesCommands.register();
     }
 }

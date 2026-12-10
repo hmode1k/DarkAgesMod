@@ -1,0 +1,5 @@
+{
+  "age": "darkages:bronze",
+  "prerequisites": ["darkages:bronze_casting", "darkages:hunting"],
+  "icon": "minecraft:iron_sword"
+}

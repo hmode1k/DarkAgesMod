@@ -1,0 +1,5 @@
+{
+  "age": "darkages:bronze",
+  "prerequisites": ["darkages:copper_working", "darkages:tin_working"],
+  "icon": "minecraft:gold_ingot"
+}
