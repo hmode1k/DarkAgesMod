@@ -19,8 +19,8 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 
 ## Current status
 
-**Current phase:** Phase 1. Milestone 1A (project setup) is built and 1B (core framework) is started: age system and age commands are built. Everything below marked `NEEDS TESTING` still needs a person to run the game (owner chose to test 1A and the start of 1B together)
-**Next step:** test 1A and "How to test 1B so far", then continue 1B with step 1.10 (tech tree). Also decide the license (1.4a)
+**Current phase:** Phase 1. Milestone 1A (project setup) is built, and 1B (core framework) is in progress: the age system (1.8, 1.9) and the tech tree (1.10) are built, with commands for both. Everything marked `NEEDS TESTING` still needs a person to run the game (the owner chose to build ahead and test in one go)
+**Next step:** test 1A, "How to test 1B so far" and "How to test the tech tree", then continue 1B with step 1.11 (recipe and item gating). Also decide the license (1.4a)
 **Open questions:** which license to use
 **Last updated:** 2026-12-10
 
@@ -51,14 +51,14 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 ### 1B. Core framework
 - [x] 1.8 Public API skeleton in `api/`: API version constant, age registry and the age-changed event (the tech and quest registries are added by steps 1.10 and 1.13) — NEEDS TESTING: compiles on GitHub Actions (run 48435586614); a person must check that the six ages exist in the game (see How to test 1B)
 - [x] 1.9 **Age system:** define an age (id, order, name), store each player's current age, persist it across saves and deaths (age requirements come with the quests in 1.13, and syncing to the client comes with 1.16) — NEEDS TESTING: compiles on GitHub Actions (run 48435586614); a person must check that the age is saved after relogging, restarting and dying (see How to test 1B)
-- [ ] 1.10 **Tech tree:** define a tech (id, age, prerequisites, unlocks), load techs from datapack JSON, store which techs a player has unlocked
+- [x] 1.10 **Tech tree:** define a tech (id, age, prerequisites, icon), load techs from datapack JSON, store which techs a player has unlocked (what a tech unlocks, such as recipes, comes with 1.11) — NEEDS TESTING: compiles on GitHub Actions (run 48437341882) and 12 unit tests pass for the validation and unlock rules (run 48437051689); a person must check loading, saving and the commands in the game (see How to test the tech tree). Format is documented in `docs/DATAPACKS.md`
 - [ ] 1.11 **Recipe and item gating:** locked recipes and crafting until the age or tech is reached, with a clear message explaining why; foreign items unlocked by default with the `darkages:age_locked/<age>` tags from `AGENTS.md` section 5
 - [ ] 1.12 **Research:** a way to spend resources or time to unlock techs
 - [ ] 1.13 **Quest system:** data-driven quest definitions (JSON), objective types (collect item, craft item, kill entity or entity tag, build or place, reach location), rewards (items, research points, age unlock), progress saved per player
 - [ ] 1.14 Config file with Cloth Config screen: difficulty, caps, event frequency, effects toggles (even if most options are placeholders)
-- [~] 1.15 Developer commands for testing: set age, unlock tech, complete quest, reset progress — partly done: `/darkages age get` and `/darkages age set` exist (NEEDS TESTING with 1.9); the tech, quest and reset commands come with their systems
+- [~] 1.15 Developer commands for testing: set age, unlock tech, complete quest, reset progress — partly done: `/darkages age get|set` and `/darkages tech list|available|info|learn|unlock|lock` exist (NEEDS TESTING with 1.9 and 1.10); the quest and reset commands come with their systems
 - [ ] 1.16 Networking: sync age, techs and quest progress to the client
-- [ ] 1.17 Basic unit tests for tech tree rules, age requirements and quest conditions
+- [~] 1.17 Basic unit tests for tech tree rules, age requirements and quest conditions — done for the tech tree validation and the tech unlock rules (12 tests, run on every build by CI, last green run 48437341882); age requirements and quest conditions come with the quest system
 
 **Done when:** a test datapack can define one age, one tech and one quest, and the game enforces them in singleplayer and on a dedicated server.
 
@@ -72,6 +72,21 @@ Do not start a phase until the previous one is playable and tested. Steps inside
 7. Die (for example `/kill @s`), respawn, run `/darkages age get`. Expect the Bronze Age still.
 8. On a dedicated server (`./gradlew runServer`), repeat 2 to 6 from the server console or as an operator, and check that a normal player (not an operator) cannot use `set`.
 9. If it all works, replace the `NEEDS TESTING` notes on 1.8, 1.9 and 1.15 with `— tested by <name>, <date>`.
+
+**How to test the tech tree** (step 1.10; use the same cheats world, as an operator):
+1. When the world loads, the log (`run/logs/latest.log`) should say `Loaded 8 techs (0 invalid or skipped)`. Any `Invalid tech` or `Skipping tech file` line is a bug to report.
+2. `/darkages tech list`. Expect: "has not unlocked any techs".
+3. `/darkages tech available`. Expect only "Flint Tools" (the only Stone Age tech with no prerequisite).
+4. `/darkages tech info darkages:bronze_weapons`. Expect the name, "Bronze Age", a description, "Requires: Bronze Casting, Hunting", and "You have not unlocked this tech yet". Pressing Tab after `info ` should suggest all eight techs.
+5. `/darkages tech learn darkages:fire_making`. Expect a failure: "needs these techs first: Flint Tools".
+6. `/darkages tech learn darkages:flint_tools`. Expect "learned Flint Tools". Run it again. Expect "already knows".
+7. `/darkages tech available`. Expect "Fire Making" and "Hunting" now.
+8. Learn Fire Making, then `/darkages tech learn darkages:copper_working`. Expect "needs the Bronze Age first". Run `/darkages age set @s darkages:bronze`, then learn Copper Working again. Expect it to work.
+9. `/darkages tech unlock @s darkages:bronze_weapons` (ignores the rules, expect success), then `/darkages tech lock @s darkages:bronze_weapons` (expect it removed).
+10. Save and quit, reopen the world, run `/darkages tech list`. Expect the same techs as before.
+11. Run `/reload`. Expect no errors in the log and the log line from step 1 again. Your unlocked techs must still be there.
+12. On a dedicated server, check that a normal player can use `list`, `available` and `info` but not `learn`, `unlock` or `lock`.
+13. If it all works, replace the `NEEDS TESTING` note on 1.10 with `— tested by <name>, <date>`.
 
 ### 1C. UI and guidebook
 - [ ] 1.18 Quest book screen: chapters per age, quest list, progress, rewards, claim button
